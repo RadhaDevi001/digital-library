@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { Book } from '@/types/book';
+import Image from 'next/image'
 
 const ITEMS_PER_PAGE = 8;
 
@@ -96,9 +97,11 @@ export default function BookCatalog({ initialBooks }: { initialBooks: Book[] }) 
                 {/* Cover Image with Safe Fallback */}
                 <div className="h-56 bg-gray-200 overflow-hidden flex items-center justify-center">
                   {book.cover_url ? (
-                    <img
+                    <Image
                       src={book.cover_url}
                       alt={book.title}
+                      width={200}
+                      height={300}
                       onError={(e) => {
                         e.currentTarget.style.display = 'none';
                       }}

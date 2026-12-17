@@ -9,7 +9,7 @@ async function BookListSection() {
     .order('created_at', { ascending: false });
 
   if (error) {
-    console.error('Error fetching books:', error.message);
+    console.log('Error fetching books:', error.message);
   }
 
   return <BookCatalog initialBooks={books || []} />;

@@ -72,8 +72,8 @@ export default function AdminDashboardPage() {
 
       // 3. Remove from UI state
       setBooks((prev) => prev.filter((b) => b.id !== book.id));
-    } catch (err: any) {
-      alert(err.message || 'Failed to delete book.');
+    } catch (err) {
+      alert((err as { message: string }).message || 'Failed to delete book.');
     } finally {
       setDeletingId(null);
     }

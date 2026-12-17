@@ -113,8 +113,8 @@ export default function EditBookPage({
 
       router.push('/admin');
       router.refresh();
-    } catch (err: any) {
-      setErrorMsg(err.message || 'Failed to update book.');
+    } catch (err) {
+      setErrorMsg((err as { message: string }).message || 'Failed to update book.');
     } finally {
       setSaving(false);
     }

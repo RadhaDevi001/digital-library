@@ -91,8 +91,8 @@ export default function UploadBookPage() {
 
       router.push('/admin');
       router.refresh();
-    } catch (err: any) {
-      setErrorMsg(err.message || 'Something went wrong during upload.');
+    } catch (err) {
+      setErrorMsg((err as { message: string }).message || 'Something went wrong during upload.');
     } finally {
       setUploading(false);
     }
